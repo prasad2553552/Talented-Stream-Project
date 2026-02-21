@@ -1,0 +1,41 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Verify OTP{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3" style="color:#0d47a1; font-weight:600;">
+  Verify OTP for {{ email }}
+</h3>
+
+<div class="card p-4 shadow-sm"
+     style="max-width: 450px; background:#e3f2fd; border:1px solid #90caf9;">
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label class="form-label" style="font-weight:500; color:#0d47a1;">Enter OTP</label>
+      <input class="form-control" name="otp"
+             style="border-radius:8px; border:1px solid #64b5f6;">
+    </div>
+
+    <button class="btn w-100"
+            style="background:#1976d2; color:white; border:none; padding:8px; border-radius:8px;">
+      Verify
+    </button>
+  </form>
+
+  <p class="mt-3 text-center" style="color:#444; font-size:14px;">
+    If you didn't receive OTP, register again or contact admin.
+  </p>
+
+</div>
+
+<style>
+  .form-control:focus {
+    box-shadow: 0 0 5px #64b5f6;
+    border-color: #64b5f6;
+  }
+</style>
+
+{% endblock %}

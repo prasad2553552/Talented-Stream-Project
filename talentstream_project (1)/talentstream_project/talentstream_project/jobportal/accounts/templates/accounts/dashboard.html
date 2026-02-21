@@ -1,0 +1,116 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3" style="color:#0d47a1; font-weight:600;">Dashboard</h2>
+
+<div class="row">
+
+  <!-- Recommended Jobs -->
+  <div class="col-md-7">
+    <h4 class="section-title mb-2">Recommended Jobs</h4>
+    <ul class="list-group dashboard-list">
+
+      {% for j in recommended %}
+        <li class="list-group-item job-card">
+          <a href="/jobs/{{ j.id }}/" class="job-link">{{ j.title }}</a>
+          <div class="job-company"><small>{{ j.company }}</small></div>
+        </li>
+      {% empty %}
+        <li class="list-group-item empty-box">No recommendations</li>
+      {% endfor %}
+
+    </ul>
+  </div>
+
+  <!-- Saved + Applied Jobs -->
+  <div class="col-md-5">
+
+    <h4 class="section-title mt-2">Saved Jobs</h4>
+    <ul class="list-group dashboard-list">
+      {% for s in saved %}
+        <li class="list-group-item job-card">
+          {{ s.job.title }} 
+          <span class="status-tag">Saved</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item empty-box">No saved jobs</li>
+      {% endfor %}
+    </ul>
+
+    <h4 class="section-title mt-4">Jobs Applied</h4>
+    <ul class="list-group dashboard-list">
+      {% for a in applied %}
+        <li class="list-group-item job-card">
+          {{ a.job.title }}
+          <span class="status-tag status-apply">{{ a.status }}</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item empty-box">No applied jobs</li>
+      {% endfor %}
+    </ul>
+
+  </div>
+</div>
+
+<!-- Extra Dashboard Styling -->
+<style>
+  .section-title {
+    color: #0084ff;
+    font-weight: 600;
+    padding-bottom: 6px;
+  }
+
+  .dashboard-list .list-group-item {
+    border-radius: 10px !important;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    border: 1px solid #b5dcff;
+    background: #e9f4ff;
+    transition: 0.3s ease;
+  }
+
+  .dashboard-list .list-group-item:hover {
+    background: #d9edff;
+  }
+
+  .job-link {
+    text-decoration: none;
+    color: #0070cc;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .job-link:hover {
+    text-decoration: underline;
+  }
+
+  .job-company {
+    color: #6f6f6f;
+    margin-top: 3px;
+  }
+
+  .status-tag {
+    float: right;
+    background: #e5f2ff;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #0070cc;
+    border: 1px solid #b5dcff;
+  }
+
+  .status-apply {
+    background: #e8ffe9 !important;
+    color: #2b8a3e !important;
+    border-color: #bff0c2 !important;
+  }
+
+  .empty-box {
+    color: #666;
+    background: #f7fbff;
+  }
+</style>
+
+{% endblock %}

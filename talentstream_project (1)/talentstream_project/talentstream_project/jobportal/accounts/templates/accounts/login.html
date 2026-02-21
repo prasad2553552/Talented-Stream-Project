@@ -1,0 +1,62 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-3" style="color:#0d47a1; font-weight:600; text-align:center;">
+  Login
+</h3>
+
+<div class="card p-4 shadow-sm" 
+     style="max-width: 450px; background:#e9f4ff; border:1px solid #b5dcff; margin:auto;">
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      {{ form.as_p }}
+    </div>
+
+    <button class="btn w-100" 
+            style="background:#0095ff; color:white; border:none; padding:8px; border-radius:8px;">
+      Login
+    </button>
+  </form>
+
+  <hr class="my-3"/>
+
+  <p class="text-center">
+    <button class="btn btn-outline-primary btn-sm" 
+            style="border-radius:6px; border-color:#8ecbff;">
+      Google Sign In
+    </button>
+  </p>
+
+  <p class="text-center" style="margin-top:10px;">
+    <a href="{% url 'accounts:forgot_password' %}" style="color:#0070cc; font-weight:500;">
+      Forgot Password?
+    </a>
+  </p>
+
+  <p class="text-center">
+    New user?
+    <a href="{% url 'accounts:register' %}" style="color:#0084ff; font-weight:600;">
+      Register
+    </a>
+  </p>
+
+</div>
+
+<style>
+  .form-control {
+    border-radius: 8px;
+    border: 1px solid #b5dcff;
+    background: #f5faff;
+  }
+  .form-control:focus {
+    box-shadow: 0 0 5px #8ecbff;
+    border-color: #8ecbff;
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow p-4" style="width: 450px; background:#e6f4ff; border:1px solid #b3e0ff; border-radius:12px;">
+        
+        <h3 class="text-center mb-3" style="color:#0d47a1; font-weight:600;">
+            Edit Profile
+        </h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Loop over form fields -->
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" style="color:#005fa3; font-weight:600;">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small class="text-danger">{{ field.errors }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="text-center">
+                <button type="submit" class="btn"
+                    style="background:#0077cc; color:white; font-weight:600; width:100%; border-radius:8px;">
+                    Update Profile
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

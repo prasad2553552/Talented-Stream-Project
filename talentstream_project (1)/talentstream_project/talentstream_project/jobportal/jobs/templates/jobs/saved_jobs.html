@@ -1,0 +1,23 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Saved Jobs{% endblock %}
+
+{% block content %}
+<h3 class="mb-3" style="color:#0d47a1; font-weight:600;">Saved Jobs</h3>
+
+<ul class="list-group">
+  {% for s in saved %}
+    <li class="list-group-item"
+        style="border-radius:8px; margin-bottom:8px; border:1px solid #b3e0ff; background:#e6f4ff;">
+      <span style="color:#005fa3; font-weight:600;">
+        {{ s.job.title }}
+      </span>
+      — 
+      <small style="color:#0077cc;">
+        {{ s.job.company }}
+      </small>
+    </li>
+  {% empty %}
+    <li class="list-group-item" style="background:#e6f4ff;">No saved jobs</li>
+  {% endfor %}
+</ul>
+{% endblock %}
